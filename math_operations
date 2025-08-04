@@ -1,0 +1,42 @@
+import streamlit as st
+import math
+
+# --- Function Definitions ---
+def calculate_factorial(n):
+    if n < 0:
+        return "❌ Factorial not defined for negative numbers"
+    return math.factorial(n)
+
+def calculate_power(base, exponent):
+    return math.pow(base, exponent)
+
+def calculate_square_root(n):
+    if n < 0:
+        return "❌ Square root not defined for negative numbers"
+    return math.sqrt(n)
+
+# --- Streamlit UI ---
+st.set_page_config(page_title="Math Operations", page_icon="🧮")
+st.title("🧮 Math Operations")
+st.write("Perform **Factorial**, **Power**, and **Square Root** calculations.")
+
+operation = st.selectbox("Select Operation", ["Factorial", "Power", "Square Root"])
+
+if operation == "Factorial":
+    num = st.number_input("Enter a non-negative integer", step=1, format="%d", min_value=0)
+    if st.button("Calculate Factorial"):
+        result = calculate_factorial(int(num))
+        st.write(f"✅ Factorial of {int(num)} is: {result}")
+
+elif operation == "Power":
+    base = st.number_input("Enter base", value=2.0)
+    exponent = st.number_input("Enter exponent", value=3.0)
+    if st.button("Calculate Power"):
+        result = calculate_power(base, exponent)
+        st.write(f"✅ {base} raised to the power {exponent} is: {result}")
+
+elif operation == "Square Root":
+    num = st.number_input("Enter a number", value=4.0)
+    if st.button("Calculate Square Root"):
+        result = calculate_square_root(num)
+        st.write(f"✅ Square root of {num} is: {result}")
